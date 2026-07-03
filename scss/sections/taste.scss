@@ -1,0 +1,134 @@
+@use "../abstracts/variables" as *;
+
+.taste {
+    background-color: $bg;
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 124px;
+}
+
+.taste-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+}
+
+.taste-image {
+    flex: 1;
+    max-width: 500px;
+
+    border-radius: 59% 41% 26% 74% / 66% 57% 43% 34%;
+    overflow: hidden;
+    z-index: 3;
+
+    img {
+        width: 100%;
+        object-fit: cover;
+    }
+}
+
+.taste-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    h2 {
+        font-size: 90px;
+        font-style: $title-font;
+        font-family: $title-font;
+        margin-bottom: 64px;
+        z-index: 3;
+        color: $white;
+        span{
+            font-style: italic;
+        }
+    }
+
+    p {
+        font-size: 25px;
+        font-family: $content-font;
+        margin-bottom: 64px;
+        line-height: 1.2;
+        color: $white;
+        z-index: 3;
+    }
+}
+
+.btn {
+  font-size: 29px;
+  font-family: $content-font;
+  font-weight: 400;
+  padding: 16px 64px;
+  border: 5px solid $white;
+  border-radius: 999px;
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  overflow: hidden;
+  align-self: flex-start;
+  z-index: 3;
+  color: $white;
+}
+
+.btn {
+    isolation: isolate;
+   
+    background: transparent;
+
+    will-change: transform;
+}
+
+.btn-fill {
+    position: absolute;
+    inset: 0;
+    background: $primary;
+    border-radius: inherit;
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 0;
+    will-change: transform;
+}
+
+.btn-label {
+    position: relative;
+    z-index: 1;
+    color: $white;
+    font-family: $content-font;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: color 0.4s ease;
+}
+
+.btn:hover .btn-fill {
+}
+
+.btn:hover .btn-label {
+    color: $white;
+}
+
+.wave-taste {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    fill: $secondary;
+    z-index: 2;
+}
+
+
+/**************/
+.pasta-icon-4{
+        width: 150px;
+    height: 150px;
+    position: absolute;
+    bottom: 0px;
+    right: 100px;
+    z-index: 3;
+}

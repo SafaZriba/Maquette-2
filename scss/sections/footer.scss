@@ -1,0 +1,135 @@
+@use "../abstracts/variables" as *;
+
+
+
+.footer {
+    position: relative;
+    overflow: visible;
+    padding: 80px 0;
+    font-family: sans-serif;
+    margin-bottom: 188px;
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        position: relative;
+        z-index: 2;
+    }
+}
+
+.footer-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 7fr  repeat(3, 3fr); 
+    gap: 40px;
+    align-items: start;
+    .footer-column:first-child{
+        margin-right: 16px;
+    }
+    
+    
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-family: $content-font;
+    
+    h3, h4 {
+        color: $white;
+        text-transform: uppercase;
+        font-size: 25px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin: 0;
+    }
+
+    
+    p {
+        color: rgba($white, 0.85); 
+        font-size: 24px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px; 
+
+        li {
+            a {
+                color: rgba($white, 0.85);
+                text-decoration: none;
+                font-size: 22px;
+                &::after {
+                    content: "";
+                    position: absolute;
+                    background-color: $white;
+                    transition: 0.3s;
+                }
+                &:hover::after{
+                    width: 100%;
+                }
+            }
+        }
+    }
+    ul.social-links {
+        flex-direction: row; 
+        gap: 15px;
+        align-items: center;
+    }
+}
+
+
+
+
+.small-cicle{
+    transition: transform 0.3s ease;
+}
+
+.small-circle:hover {
+  transform: scale(1.2);
+  filter: brightness(1.1);
+}
+.section-header h2, .section-header p,
+.taste-content h2, .taste-content p,
+.ingredients-content h2, .ingredients-content p,
+.seller-card, .stat-card,
+.taste-image img, .ingredients-image img {
+    will-change: clip-path, transform;
+}
+
+.footer-wave {
+        position: absolute;
+    top: -28%;
+    left: 0;
+    width: 100%;
+    height: 130%;
+    z-index: 1;
+    pointer-events: none;
+
+    svg {
+        display: block;
+        width: 100%;
+        height: 140%;
+    }
+
+    path {
+        fill: $primary;
+    }
+}
+
+
+.pasta-icon-footer{
+    position: absolute;
+        bottom: -183px;
+    height: 50%;
+    width: 100%;
+        z-index: 2;
+}

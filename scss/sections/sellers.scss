@@ -1,0 +1,170 @@
+@use "../abstracts/variables" as *;
+
+.sellers {
+    padding: 124px 0;
+    .section-header {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 80px;
+
+        h2 {
+            color: $primary;
+            font-size: 100px;
+            font-weight: 900;
+            font-family: $title-font;
+        }
+
+        p {
+            max-width: 65ch;
+            margin: 0 auto;
+            padding: 16px 0;
+            color: $text;
+            font-size: 20px;
+            font-family: $content-font;
+            line-height: 1.2;
+        }
+    }
+}
+
+.sellers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    
+}
+
+.seller-card {
+    padding: 32px;
+    text-align: center;
+    border-radius: $radius-md;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    
+
+    h3 {
+        color: $primary;
+        font-size: 24px;
+        font-family: $title-font;
+        
+    }
+
+    p {
+        color: $text;
+        padding: 32px;
+        font-family: $content-font;
+        
+    }
+}
+
+.seller-image {
+    width: 180px;
+    height: 180px;
+    border-radius: $circle;
+    overflow: hidden;
+    margin-bottom: 16px;
+    
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.1);
+    }
+}
+
+
+
+.line-taste {
+    position: absolute;
+    width: 100%;
+    
+}
+
+.line-taste path {
+    fill: none;
+    stroke: $secondary;
+    stroke-width: 4;
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 1600;
+    animation:
+      drawLine 2.5s ease forwards,
+      lineGlow 4s ease-in-out infinite alternate 2.5s;
+}
+
+/* ---------------------------------- SHAPES ------------------------------- */
+.tomato-1{
+    position: absolute;
+    top: 15.9%;
+    right: 0;
+}
+.tomato-2{
+    position: absolute;
+    top: 15.9%;
+    left: 0;
+}
+/* ----------------------------- ANIMATION ------------------------ */
+@keyframes glow {
+  to {
+    opacity: 0.9;
+    transform: translateY(0);
+  }
+}
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes lineGlow {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+
+.seller-card {
+    position: relative;
+    cursor: pointer;
+
+    h3 {
+        position: relative;
+        display: inline-block;
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 2px;
+            background: $primary;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+    }
+
+    &:hover h3::after {
+        transform: scaleX(1);
+    }
+}
+
+.seller-image {
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba($primary, 0.12);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        z-index: 1;
+    }
+
+    img {
+    }
+}
+
+.seller-card:hover .seller-image::before {
+    opacity: 1;
+}

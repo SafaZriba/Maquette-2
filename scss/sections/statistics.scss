@@ -1,0 +1,105 @@
+@use "../abstracts/variables" as *;
+
+.section-green {
+    background-color: $secondary;
+}
+
+.statistics {
+    padding: 124px 0;
+    padding-top: 16px;
+    .section-header {
+        text-align: center;
+
+        h2 {
+            font-size: 125px;
+            font-weight: 900;
+            color: $white;
+            font-family: $title-font;
+            margin-bottom: 48px;
+        }
+
+        p {
+            font-size: 21px;
+            color: $white;
+            font-family: $content-font;
+            margin-bottom: 64px;
+            font-weight: 400;
+            text-align: center;
+            padding: 0 175px;
+        }
+    }
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 150px);
+    gap: 60px;
+    justify-content: center;
+    align-content: center;
+}
+
+.stat-card {
+    position: relative;
+    width: 150px;
+    height: 150px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: transform 0.3s ease;
+
+    &:hover {
+        transform: translateY(-8px);
+
+        .circle-progress {
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25));
+        }
+    }
+}
+
+.stat-circle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.circle-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.25);
+    stroke-width: 5;
+}
+
+.circle-progress {
+    fill: none;
+    stroke: $white;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 408.4;
+    stroke-dashoffset: 408.4; 
+    will-change: stroke-dashoffset;
+}
+
+.stat-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .counter {
+        font-size: 50px;
+        font-family: $title-font;
+        color: $white;
+        font-variant-numeric: tabular-nums; 
+    }
+
+    p {
+        font-size: 25px;
+        font-family: $content-font;
+        color: $white;
+        margin-top: 4px;
+    }
+}

@@ -1,0 +1,146 @@
+@use "../abstracts/variables" as *;
+
+.application {
+  overflow: hidden;
+  position: relative;
+  background: $bg;
+  max-width: 1440px;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.container {
+  max-width: $container-width;
+  margin-inline: auto;
+  padding: 0 24px;
+}
+
+
+.header {
+    margin: 0 148px;
+
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0;
+    }
+}
+
+.logo-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.header img {
+    padding: 32px;
+    position: relative;
+    z-index: 1;
+}
+
+.nav-list {
+    display: flex;
+    gap: 32px;
+    padding: 0 48px;
+
+    a {
+        position: relative;
+        text-decoration: none;
+        color: $white;
+        font-family: $content-font;
+        font-size: 25px;
+        letter-spacing: 3px;
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background: currentColor;
+            transition: .3s;
+        }
+
+        &:hover::after {
+            width: 100%;
+        }
+    }
+}
+
+.search-btn {
+    background: none;
+    border: none;
+    transition: transform .3s ease;
+
+    &:hover {
+        transform: scale(1.3);
+    }
+
+    img {
+        background: none;
+    }
+}
+
+
+
+.search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-field {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    width: 0;
+    opacity: 0;
+    transition: width 0.35s ease, opacity 0.25s ease;
+
+    &.active {
+        width: 120px;
+        opacity: 1;
+    }
+
+    .search {
+        width: 100%;
+        border: none;
+        border-bottom: 1px solid rgba($white, 0.4);
+        background: transparent;
+        padding: 0.4rem 0.6rem;
+        font-size: 1rem;
+        outline: none;
+
+        &::placeholder {
+            color: rgba($white, 0.5);
+        }
+    }
+
+    .search-close {
+        position: relative;
+        width: 20px;
+        height: 20px;
+        margin-left: 0.5rem;
+        flex-shrink: 0;
+        background: none;
+        border: none;
+        cursor: pointer;
+
+        span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background-color: $white;
+
+            &:first-child {
+                transform: translate(-50%, -50%) rotate(45deg);
+            }
+            &:last-child {
+                transform: translate(-50%, -50%) rotate(-45deg);
+            }
+        }
+    }
+}

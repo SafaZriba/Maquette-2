@@ -1,0 +1,138 @@
+@use "../abstracts/variables" as *;
+
+/* ---------------------- HERO-WRAPPER ---------------- */
+.hero-wrapper {
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+  background-image: url("../assets/images/hero-bg-img.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ----------------------- HERO -------------------- */
+.hero-content {
+  position: relative;
+  margin: 4rem 0 8rem 12rem;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: heroReveal 1s ease forwards;
+
+  h1 {
+    font-size: 120px;
+    color: $white;
+    font-weight: 900;
+    font-family: $title-font;
+    z-index: 1;
+    padding: 0 0 0 124px;
+    line-height: 1.5;
+  }
+}
+.hero-content h1 span{
+  display: block;
+  overflow: hidden;
+}
+
+@keyframes heroReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dotless {
+  position: relative;
+}
+
+.dot-path {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.dot-jump {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: $circle;
+  background: $white;
+  top: -7%;
+  left: 29.5%;
+}
+
+/* --------------- SHAPES OF THE HERO SECTION --------------- */
+.shape-left {
+  position: absolute;
+  top: 0;
+  left: 5%;
+  width: 600px;
+  height: 640px;
+  opacity: 1;
+  transform-origin: center top;
+  animation: breathe 10s ease-in-out infinite;
+}
+
+.hero-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1300px;
+  transform-origin: center top;
+  /*animation: waveFloat 12s ease-in-out infinite alternate;*/
+  transform: scaleY(0);
+
+  path {
+    fill: $primary;
+    opacity: 0.7;
+    transition: d 5s ease-in-out;
+    animation: glow 8s ease-in-out infinite alternate;
+  }
+}
+
+.hero-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1300px;
+  animation: lineFloat 12s ease-in-out infinite alternate;
+
+  path {
+    fill: none;
+    stroke: $white;
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 1600;
+    animation:
+      drawLine 2.5s ease forwards,
+      lineGlow 4s ease-in-out infinite alternate 2.5s;
+  }
+}
+
+/* WAVE ANIMATIONS */
+@keyframes waveFloat {
+  0% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-35px) scaleY(1.03); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.03); }
+}
+@keyframes glow {
+  to {
+    opacity: 0.9;
+    transform: translateY(0);
+  }
+}
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes lineGlow {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
